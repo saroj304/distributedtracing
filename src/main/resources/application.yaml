@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: distributedtracingapp1
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0   # capture 100% of requests
+
+  otlp:
+    metrics:
+      export:
+         enabled:false
+       # 🔥 THIS kills OtlpMeterRegistry
+
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+
+server:
+  port: 8082
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [traceId=%X{traceId}, spanId=%X{spanId}] %-5level %logger{36} - %msg%n"

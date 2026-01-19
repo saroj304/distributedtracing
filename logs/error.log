@@ -1,0 +1,1 @@
+2026-01-13 09:59:31.232 [http-nio-8082-exec-9] ERROR [traceId=0e378b0c2299b3eaf331118a7f650359, spanId=cbe49b5056139bc5] c.p.d.config.SignatureFilter - Exception while validating signature : Bad signature length: got 11 but was expecting 256 
